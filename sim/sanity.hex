@@ -1,0 +1,23 @@
+// =============================================================================
+// sanity.hex
+//   Self-contained RV32IMC smoke test starting at @80000000 (little-endian).
+//   Exercises RV32I ALU, memory store/load, RV32M (mul, div), RV32C compressed
+//   ops (c.li, c.add, c.ebreak), and rdcycle/rdinstret CSR counter sync:
+//
+//     80000000: 00a00093   addi    x1, x0, 10        # x1 = 10
+//     80000004: 01400113   addi    x2, x0, 20        # x2 = 20
+//     80000008: 002081b3   add     x3, x1, x2        # x3 = 30
+//     8000000c: 02208233   mul     x4, x1, x2        # x4 = 200  (RV32M)
+//     80000010: 021242b3   div     x5, x4, x1        # x5 = 20   (RV32M)
+//     80000014: 431d       c.li    x6, 7             # x6 = 7    (RV32C)
+//     80000016: 930e       c.add   x6, x3            # x6 = 37   (RV32C)
+//     80000018: 800013b7   lui     x7, 0x80001       # x7 = 0x80001000
+//     8000001c: 0063a023   sw      x6, 0(x7)         # mem[0x80001000] = 37
+//     80000020: 0003a403   lw      x8, 0(x7)         # x8 = 37
+//     80000024: c00024f3   rdcycle x9                # counter sync test
+//     80000028: 9002       c.ebreak                  # trap & halt (end of test)
+// =============================================================================
+@80000000
+93 00 a0 00 13 01 40 01 b3 81 20 00 33 82 20 02
+b3 42 12 02 1d 43 0e 93 b7 13 00 80 23 a0 63 00
+03 a4 03 00 f3 24 00 c0 02 90 13 00 00 00 13 00

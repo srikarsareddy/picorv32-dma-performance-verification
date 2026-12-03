@@ -1,0 +1,39 @@
+# Simulation & compilation temporary artifacts
+sim/work/
+sim/csrc/
+sim/simv*
+sim/*.daidir/
+sim/obj_dir/
+sim/mutants/
+sim/*.log
+sim/*.vcd
+sim/*.wlf
+sim/*.ucdb
+sim/*.fsdb
+sim/*.dat
+sim/ucli.key
+sim/tops.f
+sim/transcript
+sim/modelsim.ini
+sim/regress_logs/
+sim/riscv_dv_hex/
+sim/rand_prog_*.hex
+sim/libspike_dpi.so
+reports/baseline/*.dat
+reports/final/*.dat
+reports/tmp/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# Generated local outputs & personal backup
+reports/
+_local_backup/
+docs/interview_and_resume.md

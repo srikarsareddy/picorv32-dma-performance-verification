@@ -1,0 +1,12 @@
+// =============================================================================
+// misaligned_trap_test.hex
+//   Directed RV32IMC exception test verifying misaligned memory load trap
+//   detection against Spike (CATCH_MISALIGN=1 / Spike cfg_.misaligned=false):
+//
+//     80000000: 800010b7   lui   x1, 0x80001       # x1 = 0x80001000
+//     80000004: 00108113   addi  x2, x1, 1         # x2 = 0x80001001 (unaligned!)
+//     80000008: 00012183   lw    x3, 0(x2)         # misaligned word load -> TRAP!
+//     8000000c: 00100073   ebreak
+// =============================================================================
+@80000000
+b7 10 00 80 13 81 10 00 83 21 01 00 73 00 10 00
