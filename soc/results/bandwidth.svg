@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" fill="#162033">
+<text x="72" y="32" font-size="20">CPU p99 versus achieved DMA bandwidth</text>
+<path d="M72 335H700" stroke="#ddd"/>
+<text x="61" y="339" text-anchor="end">0</text>
+<path d="M72 282H700" stroke="#ddd"/>
+<text x="61" y="286" text-anchor="end">12</text>
+<path d="M72 229H700" stroke="#ddd"/>
+<text x="61" y="233" text-anchor="end">24</text>
+<path d="M72 176H700" stroke="#ddd"/>
+<text x="61" y="180" text-anchor="end">36</text>
+<path d="M72 123H700" stroke="#ddd"/>
+<text x="61" y="127" text-anchor="end">48</text>
+<path d="M72 70H700" stroke="#ddd"/>
+<text x="61" y="74" text-anchor="end">60</text>
+<text x="72" y="361" text-anchor="middle">0.00</text>
+<text x="160" y="361" text-anchor="middle">0.02</text>
+<text x="248" y="361" text-anchor="middle">0.04</text>
+<text x="336" y="361" text-anchor="middle">0.06</text>
+<text x="424" y="361" text-anchor="middle">0.08</text>
+<text x="512" y="361" text-anchor="middle">0.10</text>
+<text x="600" y="361" text-anchor="middle">0.12</text>
+<text x="688" y="361" text-anchor="middle">0.14</text>
+<text x="260" y="396">Completed DMA payload (bytes/cycle)</text>
+<text transform="translate(20 270) rotate(-90)">p99 (cycles)</text>
+<circle cx="121.28" cy="330.5833333333333" r="4.771281292110204" stroke="#ae3d29" fill="#ae3d29" fill-opacity=".35"><title>A: 3 runs, 0.0112 B/cycle, p99 1</title></circle>
+<circle cx="269.12" cy="259.9166666666667" r="4.771281292110204" stroke="#ae3d29" fill="#ae3d29" fill-opacity=".35"><title>A: 3 runs, 0.0448 B/cycle, p99 17</title></circle>
+<circle cx="663.36" cy="118.58333333333334" r="4.771281292110204" stroke="#ae3d29" fill="#ae3d29" fill-opacity=".35"><title>A: 3 runs, 0.1344 B/cycle, p99 49</title></circle>
+<circle cx="121.28" cy="312.9166666666667" r="5.577708763999664" stroke="#ae3d29" fill="#ae3d29" fill-opacity=".35"><title>A: 5 runs, 0.0112 B/cycle, p99 5</title></circle>
+<circle cx="269.12" cy="330.5833333333333" r="4.771281292110204" stroke="#ae3d29" fill="#ae3d29" fill-opacity=".35"><title>A: 3 runs, 0.0448 B/cycle, p99 1</title></circle>
+<circle cx="663.36" cy="87.66666666666666" r="4.771281292110204" stroke="#ae3d29" fill="#ae3d29" fill-opacity=".35"><title>A: 3 runs, 0.1344 B/cycle, p99 56</title></circle>
+<circle cx="121.28" cy="321.75" r="3.6" stroke="#ae3d29" fill="#ae3d29" fill-opacity=".35"><title>A: 1 runs, 0.0112 B/cycle, p99 3</title></circle>
+<circle cx="269.12" cy="251.08333333333331" r="4.771281292110204" stroke="#ae3d29" fill="#ae3d29" fill-opacity=".35"><title>A: 3 runs, 0.0448 B/cycle, p99 19</title></circle>
+<circle cx="663.36" cy="83.25" r="4.771281292110204" stroke="#ae3d29" fill="#ae3d29" fill-opacity=".35"><title>A: 3 runs, 0.1344 B/cycle, p99 57</title></circle>
+<circle cx="121.28" cy="326.1666666666667" r="4.771281292110204" stroke="#215da2" fill="#215da2" fill-opacity=".35"><title>B: 3 runs, 0.0112 B/cycle, p99 2</title></circle>
+<circle cx="269.12" cy="326.1666666666667" r="4.771281292110204" stroke="#215da2" fill="#215da2" fill-opacity=".35"><title>B: 3 runs, 0.0448 B/cycle, p99 2</title></circle>
+<circle cx="663.36" cy="321.75" r="6.800000000000001" stroke="#215da2" fill="#215da2" fill-opacity=".35"><title>B: 9 runs, 0.1344 B/cycle, p99 3</title></circle>
+<circle cx="121.28" cy="321.75" r="5.2" stroke="#215da2" fill="#215da2" fill-opacity=".35"><title>B: 4 runs, 0.0112 B/cycle, p99 3</title></circle>
+<circle cx="269.12" cy="321.75" r="5.2" stroke="#215da2" fill="#215da2" fill-opacity=".35"><title>B: 4 runs, 0.0448 B/cycle, p99 3</title></circle>
+<circle cx="121.28" cy="317.3333333333333" r="4.262741699796953" stroke="#215da2" fill="#215da2" fill-opacity=".35"><title>B: 2 runs, 0.0112 B/cycle, p99 4</title></circle>
+<circle cx="269.12" cy="317.3333333333333" r="4.262741699796953" stroke="#215da2" fill="#215da2" fill-opacity=".35"><title>B: 2 runs, 0.0448 B/cycle, p99 4</title></circle>
+<text x="390" y="59" fill="#ae3d29">A fixed</text><text x="475" y="59" fill="#215da2">B round-robin</text></g></svg>

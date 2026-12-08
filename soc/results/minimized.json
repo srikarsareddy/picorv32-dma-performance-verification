@@ -1,0 +1,12 @@
+{
+  "policy": "A",
+  "stalls": 2,
+  "schedule": [
+    [
+      20,
+      2
+    ]
+  ],
+  "window": 40000,
+  "seed": 3
+}

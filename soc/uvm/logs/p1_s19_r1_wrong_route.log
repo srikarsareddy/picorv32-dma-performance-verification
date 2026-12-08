@@ -1,0 +1,4 @@
+soc/build/uvm/Vfabric_top +fw=soc/loop.hex +csv=soc/uvm/logs/p1_s19_r1_wrong_route.csv +policy=1 +seed=19 +random=1 +wrong_route
+[72000] %Fatal: top.sv:76: Assertion failed in fabric_pkg.checker_sb.tick: response_owner cycle=3 pending=1 owner=0 available=1 ready=01
+%Error: soc/uvm/top.sv:76: Verilog $stop
+Aborting...

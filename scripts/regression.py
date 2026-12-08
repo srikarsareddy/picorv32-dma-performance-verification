@@ -27,10 +27,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SIM_DIR = ROOT / "sim"
 REPORTS_FINAL = ROOT / "reports" / "final"
 REPORTS_DIR = ROOT / "reports"
-CACHE_BASE = Path("/home/srikar_reddy/.cache/picorv32_sim_build/final")
+CACHE_BASE = Path.home() / ".cache/picorv32_sim_build/final"
 BIN_STD = CACHE_BASE / "obj_std" / "Vtb_top"
 BIN_IRQ = CACHE_BASE / "obj_irq" / "Vtb_top_irq"
-SCRATCH = Path("/home/srikar_reddy/.cache/picorv32_sim_build/final_runs")
+SCRATCH = CACHE_BASE.parent / "final_runs"
 
 
 def run_cmd(cmd, cwd=None, timeout=300):

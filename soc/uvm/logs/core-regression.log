@@ -1,0 +1,7 @@
+python3 scripts/build_directed_hex.py
+Generated 12 directed hex images in /mnt/c/Users/SRIKAR_REDDY/Documents/RiscV/sim/directed_hex: csr_counters.hex, ecall_trap.hex, illegal_insn_trap.hex, irq_controller.hex, irq_timer.hex, mem_edge_stress.hex, misaligned_half_trap.hex, misaligned_store_trap.hex, rv32c_compressed.hex, rv32i_alu_branches.hex, rv32i_jumps_upper.hex, rv32im_corners.hex
+python3 scripts/regression.py --tier closure
+Total coverage (2366/3740) 63.00%
+See lines with '%00' in /home/srikar_reddy/.cache/picorv32_sim_build/final_runs/tier_closure_ann
+
+[REGRESS:closure] Runs=120/120 PASS | Insns=63967 (strict=62735) | Mismatches=0 | v1_cov=74.85% | v2_cov=99.55% | RTL_line=90.34% | Wall=8.69s

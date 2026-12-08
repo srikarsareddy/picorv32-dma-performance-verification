@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 325">
+<rect width="930" height="325" fill="white"/><g font-family="sans-serif" fill="#172939">
+<text x="20" y="30" font-size="21">First load under fixed DMA priority</text>
+<path d="M190 85v180" stroke="#d4dbe0"/><text x="192" y="282">18</text>
+<path d="M230 85v180" stroke="#d4dbe0"/><text x="232" y="282">19</text>
+<path d="M270 85v180" stroke="#d4dbe0"/><text x="272" y="282">20</text>
+<path d="M310 85v180" stroke="#d4dbe0"/><text x="312" y="282">21</text>
+<path d="M350 85v180" stroke="#d4dbe0"/><text x="352" y="282">22</text>
+<path d="M390 85v180" stroke="#d4dbe0"/><text x="392" y="282">23</text>
+<path d="M430 85v180" stroke="#d4dbe0"/><text x="432" y="282">24</text>
+<path d="M470 85v180" stroke="#d4dbe0"/><text x="472" y="282">25</text>
+<path d="M510 85v180" stroke="#d4dbe0"/><text x="512" y="282">26</text>
+<path d="M550 85v180" stroke="#d4dbe0"/><text x="552" y="282">27</text>
+<path d="M590 85v180" stroke="#d4dbe0"/><text x="592" y="282">28</text>
+<path d="M630 85v180" stroke="#d4dbe0"/><text x="632" y="282">29</text>
+<path d="M670 85v180" stroke="#d4dbe0"/><text x="672" y="282">30</text>
+<path d="M710 85v180" stroke="#d4dbe0"/><text x="712" y="282">31</text>
+<path d="M750 85v180" stroke="#d4dbe0"/><text x="752" y="282">32</text>
+<path d="M790 85v180" stroke="#d4dbe0"/><text x="792" y="282">33</text>
+<path d="M830 85v180" stroke="#d4dbe0"/><text x="832" y="282">34</text>
+<path d="M870 85v180" stroke="#d4dbe0"/><text x="872" y="282">35</text>
+<text x="20" y="111">CPU load at 0x1000</text><path d="M190 111H230 V111H270 V111H310 V111H350 V111H390 V95H430 V95H470 V95H510 V95H550 V95H590 V95H630 V95H670 V95H710 V95H750 V95H790 V95H830 V95H870 V111H910" fill="none" stroke="#13616b" stroke-width="3"/>
+<text x="20" y="147">DMA requesting</text><path d="M190 147H230 V147H270 V147H310 V131H350 V131H390 V131H430 V131H470 V131H510 V131H550 V131H590 V131H630 V131H670 V131H710 V131H750 V147H790 V147H830 V147H870 V147H910" fill="none" stroke="#13616b" stroke-width="3"/>
+<text x="20" y="183">SRAM available</text><path d="M190 183H230 V183H270 V167H310 V167H350 V167H390 V167H430 V167H470 V183H510 V183H550 V167H590 V167H630 V167H670 V167H710 V167H750 V183H790 V183H830 V167H870 V167H910" fill="none" stroke="#13616b" stroke-width="3"/>
+<text x="20" y="219">CPU load grant</text><path d="M190 219H230 V219H270 V219H310 V219H350 V219H390 V219H430 V219H470 V219H510 V219H550 V219H590 V219H630 V219H670 V219H710 V219H750 V203H790 V219H830 V219H870 V219H910" fill="none" stroke="#13616b" stroke-width="3"/>
+<text x="20" y="255">CPU load completion</text><path d="M190 255H230 V255H270 V255H310 V255H350 V255H390 V255H430 V255H470 V255H510 V255H550 V255H590 V255H630 V255H670 V255H710 V255H750 V255H790 V255H830 V239H870 V255H910" fill="none" stroke="#13616b" stroke-width="3"/>
+<text x="390" y="69">Request</text><path d="M390 74v190" stroke="#ab4428" stroke-dasharray="3 4"/>
+<text x="750" y="69">Grant</text><path d="M750 74v190" stroke="#ab4428" stroke-dasharray="3 4"/>
+<text x="830" y="69">Done</text><path d="M830 74v190" stroke="#ab4428" stroke-dasharray="3 4"/>
+<text x="20" y="282">Active edge</text><text x="20" y="313">Arbitration wait 9 cycles + SRAM service 2 cycles = 11 cycles (target 6). Levels sampled at each edge.</text></g></svg>
