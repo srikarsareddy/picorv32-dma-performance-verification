@@ -1,6 +1,6 @@
 rtl/picorv32.v text eol=lf
-soc/*.sv text eol=lf
-soc/*.cpp text eol=lf
-soc/*.py text eol=lf
-soc/*.bin binary
-soc/results/*.zip binary
+rtl/soc.sv text eol=lf
+verification/perf/*.cpp text eol=lf
+verification/perf/*.py text eol=lf
+firmware/*.bin binary
+results/*.zip binary

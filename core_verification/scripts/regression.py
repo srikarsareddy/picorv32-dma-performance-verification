@@ -2,7 +2,7 @@
 """
 Unified Regression & Coverage Runner for PicoRV32 UVM + Spike Lockstep (Verilator 5.032).
 
-Builds two parameterized Verilator binaries in persistent WSL2 ext4 cache:
+Builds two parameterized Verilator binaries under build/core in this checkout:
   - Vtb_top      (ENABLE_IRQ_DUT=0 -> full RV32IMC + Zicntr lockstep against Spike)
   - Vtb_top_irq  (ENABLE_IRQ_DUT=1 -> custom-0 IRQ controller + timer verification)
 
@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SIM_DIR = ROOT / "sim"
 REPORTS_FINAL = ROOT / "reports" / "final"
 REPORTS_DIR = ROOT / "reports"
-CACHE_BASE = Path.home() / ".cache/picorv32_sim_build/final"
+CACHE_BASE = ROOT.parent / "build/core"
 BIN_STD = CACHE_BASE / "obj_std" / "Vtb_top"
 BIN_IRQ = CACHE_BASE / "obj_irq" / "Vtb_top_irq"
 SCRATCH = CACHE_BASE.parent / "final_runs"
@@ -46,12 +46,10 @@ def build_binaries(rebuild=False):
     ]:
         if rebuild and obj_dir.exists():
             shutil.rmtree(obj_dir)
-        if bin_path.exists():
-            continue
         obj_dir.mkdir(parents=True, exist_ok=True)
         print(f"[BUILD] Compiling {name} with Verilator 5.032...")
         cmd = [
-            "verilator", "--binary", "-j", "0", "--timing", "--assert", "--no-stop-fail",
+            "verilator", "--binary", "-j", "4", "--timing", "--assert", "--no-stop-fail",
             "--coverage-line", "--coverage-toggle", "--coverage-user",
             "-Wno-WIDTHEXPAND", "-Wno-WIDTHTRUNC", "-Wno-UNUSEDSIGNAL",
             "-Wno-UNUSEDPARAM", "-Wno-PINCONNECTEMPTY", "-Wno-CASEINCOMPLETE",
@@ -60,7 +58,7 @@ def build_binaries(rebuild=False):
             "-CFLAGS", "-std=c++17 -O2",
             "-f", "files_verilator.f", "--top-module", "tb_top",
         ] + extra + ["-Mdir", str(obj_dir), "-o", bin_path.name]
-        rc, out, err, dt = run_cmd(cmd, cwd=str(SIM_DIR), timeout=360)
+        rc, out, err, dt = run_cmd(cmd, cwd=str(SIM_DIR), timeout=900)
         if rc != 0 or not bin_path.exists():
             print(out[-2500:])
             print(err[-2500:])

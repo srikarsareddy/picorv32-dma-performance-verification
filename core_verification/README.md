@@ -1,6 +1,6 @@
 # PicoRV32 (RV32IMC) UVM 1.2 + DPI-C Lockstep Verification
 
-[Shared-SRAM performance study](../soc/README.md) · [Repository overview](../README.md)
+[Shared-SRAM performance study](../docs/experiment.md) · [Repository overview](../README.md)
 
 SystemVerilog / UVM 1.2 verification testbench for [PicoRV32](https://github.com/YosysHQ/picorv32) (`RV32IMC` + `Zicntr` + Custom IRQ) using **RISC-V Formal Interface (RVFI)** instruction-by-instruction lockstep co-simulation against a C++17 RV32IMC reference ISS over DPI-C, **SystemVerilog Assertions (SVA)**, directed corner/trap/IRQ programs, and constrained-random instruction generation.
 
@@ -73,7 +73,7 @@ make regress
 
 ---
 
-## Repository Structure
+## Core-only directories
 
 ```text
 ├── rtl/picorv32.v                  # Upstream PicoRV32 RTL (unmodified)

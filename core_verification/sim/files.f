@@ -13,7 +13,7 @@
 +incdir+../tb/tests
 
 // DUT (pristine)
-../rtl/picorv32.v
+../../rtl/picorv32.v
 
 // Interfaces
 ../tb/picorv32_mem_if.sv

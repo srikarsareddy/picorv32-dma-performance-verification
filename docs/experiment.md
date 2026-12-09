@@ -8,12 +8,13 @@ Run from the repository root under Linux or WSL with Verilator, GNU Make, a C++ 
 
 | Purpose | Command in Linux or WSL |
 |---|---|
+| Run only the matched UVM pair and print the comparison | `make compare` |
 | CPU controls, directed timing and timeout smoke | `make soc-smoke` |
 | Smoke plus overlapping-release and arbitration regression | `make soc-regression` |
 | Rebuild the dataset, minimum search and plot | `make soc-sweep` |
 | Replay from reset and compare every read to the archive | `make soc-replay` |
 
-From Windows PowerShell, prefix each command with `wsl -e`. The sweep archived 126 reset-started simulations, including 54 runs in 27 matched grid pairs. [Per-run CSV](results/runs.csv) · [Per-read CSV archive](results/per-read.zip) · [Run configs and seeds](results/configs.json) · [Compiler versions and source hashes](results/versions.txt).
+From Windows PowerShell, prefix each command with `wsl -e`. The sweep archived 126 reset-started simulations, including 54 runs in 27 matched grid pairs. [Per-run CSV](../results/runs.csv) · [Per-read CSV archive](../results/per-read.zip) · [Run configs and seeds](../results/configs.json) · [Compiler versions and source hashes](../results/versions.txt).
 
 ## Target and measurement contract
 
@@ -39,11 +40,11 @@ Both runs released 112 bursts of 12 words at edges 22 + 97i, i = 0…111, with t
 | Completed DMA bytes/cycle | 0.1344 | 0.1344 | 0 | 0% |
 | Reset through checksum store, cycles | 20,527 | 16,159 | −4,368 | −21.3% |
 
-Round-robin raised the median by two cycles while lowering the tail. Both descriptors drained within the fixed window, so the measured average DMA throughput cost was zero. This experiment measures a finite workload over a common window. [Matched runs and control](results/runs.csv).
+Round-robin raised the median by two cycles while lowering the tail. Both descriptors drained within the fixed window, so the measured average DMA throughput cost was zero. This experiment measures a finite workload over a common window. [Matched runs and control](../results/runs.csv).
 
 Each step below counts the percentage of the 512 loads exceeding the budget on the horizontal axis. At six cycles the rates are 8.008% for fixed DMA priority and zero for round-robin.
 
-![Percentage of matched CPU loads exceeding each latency budget](results/deadline-misses.svg)
+![Percentage of matched CPU loads exceeding each latency budget](../results/deadline-misses.svg)
 
 ## Minimum reproducer
 
@@ -55,11 +56,11 @@ The failure predicate is load ordinal 0, instruction at byte PC 12, data address
 | Minimum | 20 | 1 | 8 B | 23 / 32 / 34 | 11 cycles |
 | Change | | −2 (−66.7%) | −136 B (−94.4%) | | −46 (−80.7%) |
 
-Removing the last two bursts one at a time preserved the identified miss. Shortening the remaining burst and sweeping phase produced the two-word witness. Exhaustive lower-cost replay covered the empty descriptor and all 39 single-word placements (three slots × 13 phases). None missed on load 0. These exhaust every representable payload below eight bytes. The minimum applies to this predicate, word granularity and search space. [Minimum config](results/minimized.json) · [Search outcomes](results/runs.csv).
+Removing the last two bursts one at a time preserved the identified miss. Shortening the remaining burst and sweeping phase produced the two-word witness. Exhaustive lower-cost replay covered the empty descriptor and all 39 single-word placements (three slots × 13 phases). None missed on load 0. These exhaust every representable payload below eight bytes. The minimum applies to this predicate, word granularity and search space. [Minimum config](../results/minimized.json) · [Search outcomes](../results/runs.csv).
 
 ### Read 0 timing excerpt
 
-![Minimum failure sampled at each active edge](results/minimum-waveform.svg)
+![Minimum failure sampled at each active edge](../results/minimum-waveform.svg)
 
 | Edge | Observed event in the minimum |
 |---:|---|
@@ -70,13 +71,13 @@ Removing the last two bursts one at a time preserved the identified miss. Shorte
 | 32 | CPU wins the grant. |
 | 33–34 | SRAM stalls at 33. CPU completes at 34. |
 
-The CPU waited nine cycles for its grant and spent two in service. The smoke test independently checks the edge arithmetic with a two-word release at edge 22. Its four DMA grant/completion pairs are 23/24, 25/27, 28/29 and 30/31, followed by the CPU at 32/34. [Per-edge minimum trace](results/minimized-trace.csv).
+The CPU waited nine cycles for its grant and spent two in service. The smoke test independently checks the edge arithmetic with a two-word release at edge 22. Its four DMA grant/completion pairs are 23/24, 25/27, 28/29 and 30/31, followed by the CPU at 32/34. [Per-edge minimum trace](../results/minimized-trace.csv).
 
 ## Bandwidth and burst shape
 
 The grid varies burst size (1, 4, 12 words), launch phase (−2, 0, +2 edges) and stall bound (0, 1, 2). Phase zero means release one edge before the first CPU-only loop load on that trace. Larger markers represent multiple runs with the same coordinates.
 
-![CPU p99 in cycles versus completed DMA payload bytes per cycle](results/bandwidth.svg)
+![CPU p99 in cycles versus completed DMA payload bytes per cycle](../results/bandwidth.svg)
 
 A separate fixed-priority test released 256 single words every 48 cycles or 32 eight-word bursts every 384 cycles, starting at edge 22 on the two-stall trace. Each offered 1,024 bytes and completed exactly 1,024 bytes in 40,000 cycles.
 
@@ -99,7 +100,7 @@ At equal achieved bandwidth, grouping the words lowered p99 by three cycles (50%
 
 The bare-metal RV32I loop sums 512 words initialized to 17i+7 and writes 2,227,456 to 0x3000. Code starts at zero, the CPU array at 0x1000, DMA source at 0x4000 and destination at 0x8000 in a 64 KiB shared word-addressed SRAM. Instruction fetches traverse the same arbiter. The bench checks CPU load order and values, checksum, DMA address progression and data, grant/handshake accounting, owner stability, response routing, and all SRAM words against a shadow memory after each run. Every full-window run also checks that all offered payload completed.
 
-PicoRV32 is pinned to revision `ef203c2b0a3fb793280f5114941416c425c5b461`. The build verifies the RTL hash and little-endian firmware binary hash and checks the simulated hex image against the binary. [Firmware generator](firmware.py) · [Program binary](loop.bin) · [SoC RTL](soc.sv) · [Scoreboard](bench.cpp) · [Experiment driver](study.py).
+PicoRV32 is pinned to revision `ef203c2b0a3fb793280f5114941416c425c5b461`. The build verifies the RTL hash and little-endian firmware binary hash and checks the simulated hex image against the binary. [Firmware generator](../firmware/firmware.py) · [Program binary](../firmware/loop.bin) · [SoC RTL](../rtl/soc.sv) · [Scoreboard](../verification/perf/bench.cpp) · [Experiment driver](../verification/perf/study.py).
 
 ## SystemVerilog/UVM SoC verification
 
@@ -108,12 +109,12 @@ PicoRV32 is pinned to revision `ef203c2b0a3fb793280f5114941416c425c5b461`. The b
 ```mermaid
 flowchart TD
   C["wsl -e make soc-uvm"] -->|invokes| M["Makefile · soc-uvm"]
-  M -->|invokes| P["soc/uvm/run.py"]
-  P -->|compiles with Verilator --binary --timing --assert| F["soc/uvm/files.f"]
-  F -->|includes| U["tb/verilator/uvm_pkg_verilator.sv"]
-  F -->|elaborates| T["soc/uvm/top.sv · fabric_top"]
-  F -->|compiles| D["soc/soc.sv + rtl/picorv32.v"]
-  T -->|links generated C++ and Verilator runtime| E["soc/build/uvm/Vfabric_top"]
+  M -->|invokes| P["verification/uvm/run.py"]
+  P -->|compiles with Verilator --binary --timing --assert| F["verification/uvm/files.f"]
+  F -->|includes| U["core_verification/tb/verilator/uvm_pkg_verilator.sv"]
+  F -->|elaborates| T["verification/uvm/top.sv · fabric_top"]
+  F -->|compiles| D["rtl/soc.sv + rtl/picorv32.v"]
+  T -->|links generated C++ and Verilator runtime| E["build/uvm/Vfabric_top"]
   P -->|runs with seed and policy| E
 ```
 
@@ -121,21 +122,21 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  V["soc/uvm/top.sv · scenario.body"] -->|starts firmware after reset| C["soc/loop.hex · lw at PC 12 on rtl/picorv32.v"]
-  V -->|program_words| D["soc/soc.sv · DMA read/write engine"]
-  V -->|sram_agent.respond| S["soc/soc.sv · SRAM available"]
-  C -->|requests| A["soc/soc.sv · select_dma, busy, owner"]
+  V["verification/uvm/top.sv · scenario.body"] -->|starts firmware after reset| C["firmware/loop.hex · lw at PC 12 on rtl/picorv32.v"]
+  V -->|program_words| D["rtl/soc.sv · DMA read/write engine"]
+  V -->|sram_agent.respond| S["rtl/soc.sv · SRAM available"]
+  C -->|requests| A["rtl/soc.sv · select_dma, busy, owner"]
   D -->|requests| A
   A -->|holds transfer until available| S
-  C -->|sample CPU port| M["soc/uvm/top.sv · master_monitor.sample"]
+  C -->|sample CPU port| M["verification/uvm/top.sv · master_monitor.sample"]
   D -->|sample DMA port| M
-  M -->|publishes via analysis ports| B["soc/uvm/top.sv · checker_sb.tick"]
+  M -->|publishes via analysis ports| B["verification/uvm/top.sv · checker_sb.tick"]
   S -->|returns read data and completion| B
-  B -->|writes timestamps| R["soc/uvm/logs/p0_s3_r0_clean.csv"]
-  R -->|reads CSV| P["soc/uvm/run.py · run"]
+  B -->|writes timestamps| R["build/logs/p0_s3_r0_clean.csv"]
+  R -->|reads CSV| P["verification/uvm/run.py · run"]
 ```
 
-Replay this directed pair with the suite command `wsl -e make soc-uvm`. The existing minimized C++-bench replay is `wsl -e make soc-replay`.
+Run just this pair with `wsl -e make compare`. The full UVM suite also runs both seeded cases and both mutations. The existing minimized C++-bench replay is `wsl -e make soc-replay`.
 
 1. The directed virtual sequence holds reset for four edges. It programs 12 DMA words at edge 22 and drives a common availability mask for 40,000 edges.
 2. The CPU issues the first data load for address 0x1000. Both masters' monitors publish the pre-edge samples. Instruction fetches use the same arbitration path.
@@ -157,9 +158,9 @@ p99 uses sorted latency at one-based rank 507. Both policies also passed random 
 | Advance RR history during a stall | rr_history | 8 | `wsl -e make soc-uvm "ARGS=--fault advance_rr --seed 19"` |
 | Swap CPU/DMA response routing | response_owner | 3 | `wsl -e make soc-uvm "ARGS=--fault wrong_route --seed 19"` |
 
-Detected **2/2**, survivors **0**. Replay the identical clean schedule with `wsl -e make soc-uvm "ARGS=--fault clean --seed 19"`. Mutations are gated by the UVM filelist define and selected one at a time. The first mutation is detected by direct observation of arbitration history before the next transfer can overwrite it.
+Detected **2/2**, survivors **0**. The runner exits with an error if a mutant completes normally or its first fatal reports a different checker. Replay the identical clean schedule with `wsl -e make soc-uvm "ARGS=--fault clean --seed 19"`. Mutations are gated by the UVM filelist define and selected one at a time. The first mutation is detected by direct observation of arbitration history before the next transfer can overwrite it.
 
-The logged clean core regression passed **120/120** with zero retirement mismatches. The existing C++ performance harness runs the minimization and replay; the SystemVerilog/UVM harness produced the directed and random measurements in this section. [UVM and performance validation log](uvm/logs/validation.log) · [Core regression log](uvm/logs/core-regression.log) · [Per-test logs and load CSVs](uvm/logs).
+The logged clean core regression passed **120/120** with zero retirement mismatches. The existing C++ performance harness runs the minimization and replay; the SystemVerilog/UVM harness produced the directed and random measurements in this section. [UVM and performance validation log](../results/logs/validation.log) · [Core regression log](../results/logs/core-regression.log) · [Archived checker logs](../results/logs).
 
 ### Watch the matched UVM runs in GTKWave
 
@@ -167,7 +168,7 @@ From WSL in the repository root:
 
 ```bash
 make soc-waves
-gtkwave soc/build/waves/compare.vcd soc/build/waves/compare.gtkw
+gtkwave build/waves/compare.vcd build/waves/compare.gtkw
 ```
 
 The upper signal group is fixed priority and the lower group is round-robin. The comparison contains the first microsecond of two actual Verilator VCD captures. The full runs are in the same directory as `fixed.vcd` and `round-robin.vcd`. Each run checks all 512 load timestamps against the archived workload.

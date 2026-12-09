@@ -11,10 +11,10 @@ import zipfile
 
 from plots import plot_bandwidth, plot_deadlines, plot_minimum
 
-SOC = Path('soc')
-OUT = SOC / 'results'
-TMP = SOC / 'scratch'
-EXE = SOC / 'build/Vsoc'
+FIRMWARE = Path('firmware')
+OUT = Path('results')
+TMP = Path('build/perf')
+EXE = TMP / 'Vsoc'
 WINDOW, SEED, TARGET = 40000, 3, 6
 rows, configs = [], {}
 archive = None
@@ -23,14 +23,14 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def build():
-    TMP.mkdir(exist_ok=True)
-    binary = (SOC/'loop.bin').read_bytes()
-    assert digest(SOC/'loop.bin') == 'eb808746cc617fd956c01b3584f16c95906947f46ae29ecd7bd4be30ccb76fdf'
-    assert binary == b''.join(struct.pack('<I',int(v,16)) for v in (SOC/'loop.hex').read_text().split())
+    TMP.mkdir(parents=True, exist_ok=True)
+    binary = (FIRMWARE/'loop.bin').read_bytes()
+    assert digest(FIRMWARE/'loop.bin') == 'eb808746cc617fd956c01b3584f16c95906947f46ae29ecd7bd4be30ccb76fdf'
+    assert binary == b''.join(struct.pack('<I',int(v,16)) for v in (FIRMWARE/'loop.hex').read_text().split())
     assert digest('rtl/picorv32.v') == '0836050971b3c6cdd28ac3b1e5719a67fb645161912beF1e472e63995ceb0622'.lower()
     cmd = ['verilator','--cc','--exe','--build','-j','4','--top-module','soc',
-           '-Wno-fatal','--Mdir','soc/build','soc/soc.sv','rtl/picorv32.v',
-           str((SOC/'bench.cpp').resolve())]
+           '-Wno-fatal','--Mdir',str(TMP),'rtl/soc.sv','rtl/picorv32.v',
+           str((Path(__file__).with_name('bench.cpp')).resolve())]
     with (TMP/'build.log').open('w') as log:
         subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,check=True)
 
@@ -39,7 +39,7 @@ def run(name,policy,stalls,schedule,window=WINDOW,seed=SEED):
     configs[name] = cfg
     raw = TMP/'reads.csv'
     args = [str(EXE), str(int(policy=='B')), str(stalls),str(seed),str(window),
-            ','.join(f'{t}:{w}' for t,w in schedule),str(raw),'+fw=soc/loop.hex']
+            ','.join(f'{t}:{w}' for t,w in schedule),str(raw),'+fw=firmware/loop.hex']
     if name=='minimized':
         args.append(str(OUT/'minimized-trace.csv'))
     output = subprocess.check_output(args,text=True)
@@ -133,7 +133,7 @@ def sweep():
     (OUT/'configs.json').write_text(json.dumps(configs,separators=(',',':'))+'\n')
     versions=[subprocess.check_output([tool,'--version'],text=True).splitlines()[0]
               for tool in ('verilator','g++','make','python3')]
-    for path in ['rtl/picorv32.v','soc/soc.sv','soc/bench.cpp','soc/loop.bin','soc/study.py']:
+    for path in ['rtl/picorv32.v','rtl/soc.sv','verification/perf/bench.cpp','firmware/loop.bin','verification/perf/study.py']:
         versions.append(f'{digest(path)}  {path}')
     (OUT/'versions.txt').write_text('\n'.join(versions)+'\n')
     plot_bandwidth(OUT, rows)

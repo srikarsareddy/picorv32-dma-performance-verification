@@ -13,7 +13,7 @@
 ../tb/verilator/uvm_pkg_verilator.sv
 
 // DUT (pristine)
-../rtl/picorv32.v
+../../rtl/picorv32.v
 
 // Interfaces
 ../tb/picorv32_mem_if.sv
