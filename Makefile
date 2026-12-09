@@ -1,19 +1,18 @@
-# =============================================================================
-# Makefile - PicoRV32 (RV32IMC) UVM + DPI-C Lockstep Verification
-# =============================================================================
 PYTHON ?= python3
 
 .PHONY: help directed-hex build smoke regress clean
 
 help:
-	@echo "Targets:"
-	@echo "  make compare       - Compare fixed priority and round-robin on the same workload"
+	@echo "DMA experiment"
 	@echo "  make soc-replay    - Replay the 8-byte DMA failure and compare every CPU load"
+	@echo "  make compare       - Compare fixed priority and round-robin on the same workload"
+	@echo "  make soc-waves     - Capture the matched UVM workloads for GTKWave"
+	@echo "SoC checks and experiments"
 	@echo "  make soc-smoke     - Check the SoC controls, timing monitor and timeout"
 	@echo "  make soc-regression - Run both policies across three SRAM stall traces"
 	@echo "  make soc-sweep     - Rebuild the matched grid, minimum search and figures"
 	@echo "  make soc-uvm       - Run directed, seeded and RTL mutation tests"
-	@echo "  make soc-waves     - Capture the matched UVM workloads for GTKWave"
+	@echo "Core-only verification"
 	@echo "  make directed-hex  - Generate directed RV32IMC, trap, and IRQ .hex tests"
 	@echo "  make build         - Compile Vtb_top and Vtb_top_irq with Verilator"
 	@echo "  make smoke         - Run fast 12-test smoke suite"

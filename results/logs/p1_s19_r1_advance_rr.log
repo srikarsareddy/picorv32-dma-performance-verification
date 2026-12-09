@@ -1,4 +1,4 @@
-soc/build/uvm/Vfabric_top +fw=soc/loop.hex +csv=soc/uvm/logs/p1_s19_r1_advance_rr.csv +policy=1 +seed=19 +random=1 +advance_rr
-[122000] %Fatal: top.sv:72: Assertion failed in fabric_pkg.checker_sb.tick: rr_history cycle=8
-%Error: soc/uvm/top.sv:72: Verilog $stop
+build/uvm/Vfabric_top +fw=firmware/loop.hex +csv=build/logs/p1_s19_r1_advance_rr.csv +policy=1 +seed=19 +random=1 +advance_rr
+[122000] %Fatal: scoreboard.svh:31: Assertion failed in fabric_pkg.checker_sb.tick: rr_history cycle=8
+%Error: verification/uvm/scoreboard.svh:31: Verilog $stop
 Aborting...

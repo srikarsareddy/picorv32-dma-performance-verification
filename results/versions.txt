@@ -3,7 +3,7 @@ g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
 GNU Make 4.4.1
 Python 3.14.4
 0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622  rtl/picorv32.v
-4cf7f14878f0013b831dd1edaeee837bf1778bcacbd1f24a9e19d7c0e4ce48e8  soc/soc.sv
-9b51051ebca30b6131dcc6d64d29118f55ac07e268e2d717daac3df218ca7bda  soc/bench.cpp
-eb808746cc617fd956c01b3584f16c95906947f46ae29ecd7bd4be30ccb76fdf  soc/loop.bin
-80ab0d6472e5ea0fc7c89a1b42cea5207ceb7ebcb4c010960792180408e394e4  soc/study.py
+4cf7f14878f0013b831dd1edaeee837bf1778bcacbd1f24a9e19d7c0e4ce48e8  rtl/soc.sv
+9b51051ebca30b6131dcc6d64d29118f55ac07e268e2d717daac3df218ca7bda  verification/perf/bench.cpp
+eb808746cc617fd956c01b3584f16c95906947f46ae29ecd7bd4be30ccb76fdf  firmware/loop.bin
+b94fbcfd29c9fb63cb26c04fb1183720582181c5bccc82c6db4169801a8abf5f  verification/perf/study.py

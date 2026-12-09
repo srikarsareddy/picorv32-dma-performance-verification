@@ -130,7 +130,7 @@ flowchart TD
   A -->|holds transfer until available| S
   C -->|sample CPU port| M["verification/uvm/top.sv · master_monitor.sample"]
   D -->|sample DMA port| M
-  M -->|publishes via analysis ports| B["verification/uvm/top.sv · checker_sb.tick"]
+  M -->|publishes via analysis ports| B["verification/uvm/scoreboard.svh · checker_sb.tick"]
   S -->|returns read data and completion| B
   B -->|writes timestamps| R["build/logs/p0_s3_r0_clean.csv"]
   R -->|reads CSV| P["verification/uvm/run.py · run"]

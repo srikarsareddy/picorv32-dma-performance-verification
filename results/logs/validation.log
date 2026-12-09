@@ -1,18 +1,31 @@
-python3 soc/uvm/run.py 
-p0_s3_r0_clean 1 57 57 41 512 0.1344 20527 0xf 0x2
-p1_s3_r0_clean 3 3 4 0 512 0.1344 16159 0xf0 0x4
-p0_s19_r1_clean 1 49 73 12 512 0.0922 18460 0xf 0x2
-p1_s19_r1_clean 2 5 6 0 512 0.0922 15551 0xf0 0x4
-p0_s43_r1_clean 1 55 81 14 512 0.0995 18837 0xf 0x2
-p1_s43_r1_clean 2 5 6 0 512 0.0995 15562 0xf0 0x4
+python3 verification/perf/study.py smoke
+Smoke passed: controls, hand-timed read, unfinished-read cutoff.
+python3 verification/perf/study.py replay
+{'load': '0', 'address': '4096', 'request': '23', 'grant': '32', 'completion': '34', 'wait': '9', 'service': '2', 'latency': '11', 'status': 'complete'}
+512-load loop, seed 3        Fixed DMA   Round-robin
+Median (cycles)                      1             3
+p99 (cycles)                        57             3
+Maximum (cycles)                    57             4
+Loads over 6 cycles             41/512         0/512
+DMA bytes/cycle                 0.1344        0.1344
+Cycles to checksum               20527         16159
+python3 verification/uvm/run.py
+p0_s3_r0_clean: p50=1 p99=57 max=57 cycles, 41/512 loads over deadline, 0.1344 DMA bytes/cycle, loop=20527 cycles, coverage masks=0xf/0x2
+p1_s3_r0_clean: p50=3 p99=3 max=4 cycles, 0/512 loads over deadline, 0.1344 DMA bytes/cycle, loop=16159 cycles, coverage masks=0xf0/0x4
+p0_s19_r1_clean: p50=1 p99=49 max=73 cycles, 12/512 loads over deadline, 0.0922 DMA bytes/cycle, loop=18460 cycles, coverage masks=0xf/0x2
+p1_s19_r1_clean: p50=2 p99=5 max=6 cycles, 0/512 loads over deadline, 0.0922 DMA bytes/cycle, loop=15551 cycles, coverage masks=0xf0/0x4
+p0_s43_r1_clean: p50=1 p99=55 max=81 cycles, 14/512 loads over deadline, 0.0995 DMA bytes/cycle, loop=18837 cycles, coverage masks=0xf/0x2
+p1_s43_r1_clean: p50=2 p99=5 max=6 cycles, 0/512 loads over deadline, 0.0995 DMA bytes/cycle, loop=15562 cycles, coverage masks=0xf0/0x4
 p1_s19_r1_advance_rr rr_history 8
 p1_s19_r1_wrong_route response_owner 3
-p1_s19_r1_clean 2 5 6 0 512 0.0922 15551 0xf0 0x4
-python3 soc/study.py regression
+p1_s19_r1_clean: p50=2 p99=5 max=6 cycles, 0/512 loads over deadline, 0.0922 DMA bytes/cycle, loop=15551 cycles, coverage masks=0xf0/0x4
+python3 verification/perf/study.py regression
 Smoke passed: controls, hand-timed read, unfinished-read cutoff.
 Regression passed: both policies, three traces, overlapping releases.
-python3 soc/study.py sweep
+python3 verification/perf/study.py sweep
 Smoke passed: controls, hand-timed read, unfinished-read cutoff.
-Saved 126 simulations in soc/results
-python3 soc/study.py replay
-{'load': '0', 'address': '4096', 'request': '23', 'grant': '32', 'completion': '34', 'wait': '9', 'service': '2', 'latency': '11', 'status': 'complete'}
+Saved 126 simulations in results
+make: Nothing to be done for 'soc-replay'.
+python3 verification/uvm/run.py --waves
+p0_s3_r0_clean: p50=1 p99=57 max=57 cycles, 41/512 loads over deadline, 0.1344 DMA bytes/cycle, loop=20527 cycles, coverage masks=0xf/0x2
+p1_s3_r0_clean: p50=3 p99=3 max=4 cycles, 0/512 loads over deadline, 0.1344 DMA bytes/cycle, loop=16159 cycles, coverage masks=0xf0/0x4
