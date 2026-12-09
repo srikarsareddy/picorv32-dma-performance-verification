@@ -3,11 +3,13 @@
 # =============================================================================
 PYTHON ?= python3
 
-.PHONY: help directed-hex build smoke regress clean
+.PHONY: help directed-hex build smoke regress clean verify verify-all
 
 help:
 	@echo "Targets:"
-	@echo "  make soc-replay    - Replay the 8-byte DMA failure and compare every CPU load"
+	@echo "  make verify         - One-command full-stack check (soc-smoke, soc-replay, soc-uvm, core smoke)"
+	@echo "  make verify-all     - Full regression across SoC policies, UVM suite, and 120-run core closure"
+	@echo "  make soc-replay     - Replay the 8-byte DMA failure and compare every CPU load"
 	@echo "  make soc-smoke     - Check the SoC controls, timing monitor and timeout"
 	@echo "  make soc-regression - Run both policies across three SRAM stall traces"
 	@echo "  make soc-sweep     - Rebuild the matched grid, minimum search and figures"
@@ -46,3 +48,7 @@ soc-uvm:
 .PHONY: soc-waves
 soc-waves:
 	$(PYTHON) soc/uvm/run.py --waves
+
+verify: soc-smoke soc-replay soc-uvm smoke
+
+verify-all: soc-regression soc-uvm regress
