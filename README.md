@@ -1,52 +1,47 @@
-﻿# PicoRV32 SoC verification under DMA contention
+﻿# PicoRV32 under DMA load
 
-**How small a DMA copy can make a CPU load exceed six cycles?** With fixed DMA priority, an **8-byte copy** delayed the first load to **11 cycles**. Replaying every lower-cost candidate established the minimum for this firmware, SRAM trace and bounded release schedule.
+How long does a CPU load wait when a DMA copy uses the same SRAM port? Start with the smallest failure. The CPU wants one word at address `0x1000`. A two-word DMA copy gets there first.
 
-The project adds a DMA engine, shared SRAM, selectable arbitration and two independent benches to a pinned PicoRV32 core. A C++ cycle-level bench minimizes the failing traffic. A SystemVerilog/UVM bench predicts ownership, checks data integrity and cross-checks all load timestamps on the matched workload. [RTL](soc/soc.sv) · [UVM bench](soc/uvm/top.sv) · [Experimental methodology](soc/README.md#target-and-measurement-contract)
+## Replay one load
 
-```mermaid
-flowchart LR
-    CPU["PicoRV32 CPU"] -->|fetches and data| A["Arbiter: fixed or round-robin"]
-    DMA["DMA copy engine"] -->|reads and writes| A
-    A -->|one latched transfer| RAM["64 KiB single-port SRAM"]
-    CPU -. CPU port samples .-> M["Passive UVM monitors"]
-    DMA -. DMA port samples .-> M
-    M -->|analysis ports| SB["Ownership predictor and byte-addressable scoreboard"]
-```
+From Linux or WSL, with Verilator (tested on 5.032), Python 3, Make and a C++ compiler:
 
-## What changing the arbiter bought
-
-Same program, initial memory, DMA schedule, SRAM stall trace and 40,000-cycle window. Each run completed 512 CPU data loads and copied 5,376 DMA payload bytes.
-
-| Measure | Fixed DMA priority | Round-robin |
-|---|---:|---:|
-| Median / p99 / maximum load latency, cycles | 1 / 57 / 57 | 3 / 3 / 4 |
-| Loads over the six-cycle deadline | 41 / 512 | 0 / 512 |
-| Completed DMA payload, bytes/cycle | 0.1344 | 0.1344 |
-| Reset through checksum store, cycles | 20,527 | 16,159 |
-
-Round-robin cut p99 by 54 cycles and raised the median by two. Both copies drained within the window, so this experiment establishes equal **achieved** bandwidth for this workload. [Per-run measurements](soc/results/runs.csv) · [Bandwidth versus p99 across 54 grid runs](soc/results/bandwidth.svg)
-
-## Replay the smallest failure
-
-Run from the repo root under Linux or WSL with Python 3, GNU Make, a C++ compiler and Verilator (tested with 5.032).
-
-```bash
+```sh
 make soc-replay
 ```
 
-Look for load 0 at 0x1000. It requests at edge **23**, wins the grant at **32**, and completes at **34**. Nine cycles of arbitration wait plus two of SRAM service explain the miss. This two-word copy isolates one failure; the table above uses a separate 112-burst workload.
+Look at three numbers in the output: **request 23, grant 32, completion 34**. The load took 11 cycles against a target of six. Nine cycles went into waiting for the port. SRAM took the remaining two. The two-word copy (8 bytes) was the smallest failure across the tested releases. [Minimum search](soc/README.md#minimum-reproducer)
 
-![Measured minimum-case waveform with request, grant and completion marked](soc/results/minimum-waveform.svg)
+![CPU waiting for two DMA words](soc/results/minimum-waveform.svg)
 
-## Inspect or reproduce the evidence
+## Change the arbiter
 
-| Engineering question | Run from the repository root | Evidence |
-|---|---|---|
-| Does the monitor time a known load and expose an unfinished read? | `make soc-smoke` | [Measurement contract](soc/README.md#target-and-measurement-contract) |
-| Is eight bytes minimal within the search space? | `make soc-sweep` | [Search bounds and lower-cost cases](soc/README.md#minimum-reproducer) |
-| Do the checkers detect broken RTL? | `make soc-uvm` | [Faults, first failing edges and clean controls](soc/README.md#uvm-measurements-and-bench-validation) |
-| Where do the two policies diverge on the same load? | `make soc-waves` | [Open the synchronized GTKWave comparison](soc/README.md#watch-the-matched-uvm-runs-in-gtkwave) |
-| Does core instruction retirement still match the reference ISS? | `make regress` | [120-run closure log](soc/uvm/logs/core-regression.log) |
+```sh
+make soc-uvm
+```
 
-The [SoC technical report](soc/README.md) includes build and runtime diagrams, assumptions, percentile definitions, the equal-bandwidth experiment and root-cause analysis. The [core-only verification notes](docs/core-verification.md) document the underlying RVFI environment and its bring-up bugs.
+This runs the same 512-load loop twice. With fixed DMA priority, DMA wins every tie. With round-robin, the CPU gets the next contested grant after DMA completes a transfer. Instruction fetches share the port too. Only data loads enter the latency statistics.
+
+| 112 bursts of 12 words | Fixed DMA | Round-robin |
+|---|---:|---:|
+| Median load latency | 1 cycle | 3 cycles |
+| p99 load latency | 57 cycles | 3 cycles |
+| Loads over six cycles | 41 of 512 | 0 of 512 |
+| Cycles through the checksum store | 20,527 | 16,159 |
+
+Round-robin helped the slowest loads, though the median went up. Both runs copied all 5,376 bytes in 40,000 cycles (0.1344 bytes/cycle). A continuously busy DMA engine would be a different experiment. [Full measurements](soc/results/runs.csv)
+
+## Follow it in the code
+
+```mermaid
+flowchart LR
+    CPU[PicoRV32] -->|fetch or data| A[Arbiter]
+    DMA[DMA copy] -->|read then write| A
+    A -->|one transfer| RAM[Single-port SRAM]
+```
+
+- **Who wins?** Find `select_dma` in [the SoC RTL](soc/soc.sv). The arbiter latches the winner and holds the transfer through stalls.
+- **How is that checked?** The two master monitors publish their observations to `checker_sb.tick` in [the UVM bench](soc/uvm/top.sv). It predicts the owner and checks responses against a separate memory image.
+- **Why two benches?** The [C++ bench](soc/bench.cpp) timestamps every read for the [Python sweep](soc/study.py). The UVM run checks its directed load timestamps against that archive. The sweep and minimum search run with `make soc-sweep`.
+
+To see both policies on the same time axis, run `make soc-waves` and open the [GTKWave comparison](soc/README.md#watch-the-matched-uvm-runs-in-gtkwave). The [experiment notes](soc/README.md) cover the stall assumptions, latency plots and two RTL faults used to test the checkers. The underlying CPU has its own [core verification notes](docs/core-verification.md).

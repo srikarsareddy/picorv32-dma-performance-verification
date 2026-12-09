@@ -6,4 +6,4 @@ Python 3.14.4
 4cf7f14878f0013b831dd1edaeee837bf1778bcacbd1f24a9e19d7c0e4ce48e8  soc/soc.sv
 9b51051ebca30b6131dcc6d64d29118f55ac07e268e2d717daac3df218ca7bda  soc/bench.cpp
 eb808746cc617fd956c01b3584f16c95906947f46ae29ecd7bd4be30ccb76fdf  soc/loop.bin
-5de61b3f34cfe7484dc687defcb1941ee6d8557f8a56a95aa8f2d1aec1c46a1e  soc/study.py
+80ab0d6472e5ea0fc7c89a1b42cea5207ceb7ebcb4c010960792180408e394e4  soc/study.py

@@ -2,17 +2,6 @@
 
 **Eight payload bytes were sufficient and minimal in the declared search space.** A two-word DMA copy delayed the first CPU load to 11 cycles against a six-cycle target. On a separate 512-load workload, round-robin reduced p99 from 57 to 3 cycles and completed the same 5,376 DMA payload bytes in the measurement window.
 
-## Read the project in four files
-
-| Start here | Question to answer |
-|---|---|
-| [soc.sv](soc.sv) | Who owns the port when both masters request it? |
-| [uvm/top.sv](uvm/top.sv) | How does the bench predict the winner and catch a wrong response? |
-| [uvm/run.py](uvm/run.py) | How are matched runs, mutations, and percentiles checked? |
-| [study.py](study.py) | How is the smallest failing workload found and replayed? |
-
-For a worked trace, a hands-on verification lab and interview revision, see the [project study guide](interview-guide.pdf). The published evidence includes the archived performance CSVs, suite summaries and two mutation logs. Running the UVM suite regenerates its individual load CSVs locally.
-
 ## Reproduce
 
 Run from the repository root under Linux or WSL with Verilator, GNU Make, a C++ compiler and Python 3. The study uses the existing pinned PicoRV32 RTL and a separate SystemVerilog SoC and C++ bench. This installation has Verilator and the original regression's UVM compatibility subset. The existing core regression retains its own build and test targets.
@@ -112,10 +101,6 @@ The bare-metal RV32I loop sums 512 words initialized to 17i+7 and writes 2,227,4
 
 PicoRV32 is pinned to revision `ef203c2b0a3fb793280f5114941416c425c5b461`. The build verifies the RTL hash and little-endian firmware binary hash and checks the simulated hex image against the binary. [Firmware generator](firmware.py) · [Program binary](loop.bin) · [SoC RTL](soc.sv) · [Scoreboard](bench.cpp) · [Experiment driver](study.py).
 
-**Résumé bullet:** Built a PicoRV32 shared-SRAM verification bench, proved an 8-byte DMA minimum for a six-cycle load-target miss in a bounded search, and measured a 94.7% p99 reduction with round-robin at 0.1344 completed DMA bytes/cycle.
-
-Replay the minimum from Windows PowerShell at the repository root with `wsl -e make soc-replay`.
-
 ## SystemVerilog/UVM SoC verification
 
 ### Build flow
@@ -163,13 +148,7 @@ The reactive SRAM agent owns the availability input; the existing RTL SRAM owns 
 
 For load 0 in the walkthrough, the fixed-priority CSV records **23 → 79 → 80** (56 cycles arbitration + 1 service). Round-robin records **23 → 25 → 27** (2 + 2). The driver checks every timestamp and latency field for all 512 loads per policy against the independently collected C++ performance archive.
 
-| Directed seed 3, 40,000 edges | Fixed DMA | Round-robin | Change |
-|---|---:|---:|---:|
-| CPU p50 / p99 / max, cycles | 1 / 57 / 57 | 3 / 3 / 4 | +2 / −54 / −53 |
-| Misses above 6 cycles / eligible loads | 41 / 512 | 0 / 512 | −41 misses, −8.008 percentage points |
-| Completed DMA payload bytes/cycle | 0.1344 | 0.1344 | 0 |
-| Reset release through checksum completion, cycles | 20,527 | 16,159 | −4,368 |
-| Functional failures / timeouts | 0 / 0 | 0 / 0 | 0 / 0 |
+The UVM run reproduced the [matched A/B measurements](#matched-ab-measurement) with zero timeouts and zero functional failures.
 
 p99 uses sorted latency at one-based rank 507. Both policies also passed random seeds 19 and 43 with zero timeouts or functional failures. Across these six clean tests the policy × simultaneous-request × active-stall cross hit **8/8** bins. The winner cross after a completed DMA transfer with both requesting hit **2/2 reachable** bins. Fixed priority must choose DMA and round-robin must choose CPU; the opposite two outcomes violate the grant rule. The scoreboard checks that rule at every grant.
 

@@ -52,8 +52,12 @@ def run(policy,seed,random,fault):
         for measured,expected in zip(records,reference):
             assert all(value==expected[key] for key,value in measured.items()), (tag,measured,expected)
     lat=sorted(int(r['latency']) for r in records)
-    print(tag,lat[math.ceil(len(lat)*.5)-1],lat[math.ceil(len(lat)*.99)-1],max(lat),
-          sum(x>6 for x in lat),len(lat),payload/40000,loop,hex(cross),hex(winner))
+    p50 = lat[math.ceil(len(lat) * .50) - 1]
+    p99 = lat[math.ceil(len(lat) * .99) - 1]
+    misses = sum(cycles > 6 for cycles in lat)
+    print(f"{tag}: p50={p50} p99={p99} max={max(lat)} cycles, "
+          f"{misses}/{len(lat)} loads over deadline, {payload/40000:g} DMA bytes/cycle, "
+          f"loop={loop} cycles, coverage masks={cross:#x}/{winner:#x}")
 
 if args.waves:
     from waves import compare
